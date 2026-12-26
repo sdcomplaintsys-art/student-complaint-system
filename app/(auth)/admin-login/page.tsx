@@ -50,9 +50,9 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col justify-center items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div className="bg-gradient-to-r from-emerald-800 to-teal-700 p-6 text-center text-white">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-teal-50 flex flex-col justify-center items-center p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-emerald-100 overflow-hidden">
+        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-center text-white">
           <div className="w-20 h-20 bg-white rounded-full p-1.5 shadow-md mx-auto mb-3 flex items-center justify-center overflow-hidden">
             <img
               src="/logo.png"

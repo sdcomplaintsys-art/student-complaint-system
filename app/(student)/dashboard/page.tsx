@@ -42,7 +42,7 @@ export default function StudentDashboardPage() {
     <div className="space-y-5">
       {/* Welcome Card */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100">
-        <p className="text-xs font-medium text-teal-600 uppercase tracking-wider">Ku soo dhawoow</p>
+        <p className="text-xs font-medium text-teal-600 uppercase tracking-wider"> soo dhawoow</p>
         <h2 className="text-xl font-bold text-slate-800 mt-0.5">{user?.full_name}</h2>
         <span className="inline-block mt-2 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-200">
           ID: {user?.identifier}

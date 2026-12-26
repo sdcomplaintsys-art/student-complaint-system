@@ -86,7 +86,7 @@ export default function NewTicketPage() {
     <div className="space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-800">Cabasho Cusub</h2>
-        <p className="text-xs text-slate-500">Buuxi foomka hoose si aad ula xiriirto maamulka</p>
+        <p className="text-xs text-slate-500">Buuxi foomka hoose si aad codsi cabasho aad u dirsato</p>
       </div>
 
       <form
@@ -133,7 +133,7 @@ export default function NewTicketPage() {
               <input
                 type="text"
                 required
-                placeholder="Tusaale: BCS Year 3 - Section A"
+                placeholder="Tusaale: IT semester 8 part time"
                 value={className}
                 onChange={(e) => setClassName(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border border-emerald-200 bg-white text-sm text-slate-800 outline-none focus:border-emerald-500"

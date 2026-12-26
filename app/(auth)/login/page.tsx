@@ -80,7 +80,7 @@ export default function StudentLoginPage() {
                 type="text"
                 required
                 autoComplete="off"
-                placeholder="Tusaale: STD-001"
+                placeholder="Tusaale: 7595"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition text-slate-800"
@@ -102,10 +102,10 @@ export default function StudentLoginPage() {
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition text-slate-800"
               />
             </div>
-            <p className="text-xs text-slate-400 mt-1.5">
+            {/* <p className="text-xs text-slate-400 mt-1.5">
               Marka u horreysa Password-ku waa:{' '}
               <span className="font-semibold text-emerald-600">123456</span>
-            </p>
+            </p> */}
           </div>
 
           <button
