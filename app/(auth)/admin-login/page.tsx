@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
         .single();
 
       if (dbError || !data) {
-        setError('Username ama Password-ka maamulka waa khalad!');
+        setError('Admin username or password is incorrect!');
         setLoading(false);
         return;
       }
@@ -44,7 +44,7 @@ export default function AdminLoginPage() {
       setLoading(false);
       router.push('/admin/dashboard');
     } catch {
-      setError('Cilad ayaa dhacday, fadlan isku day mar kale.');
+      setError('Something went wrong. Please try again.');
       setLoading(false);
     }
   };
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
             disabled={loading}
             className="w-full bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white font-semibold py-3 rounded-xl shadow-md transition disabled:opacity-50"
           >
-            {loading ? 'Waa la hubinayaa...' : 'Gal Qaybta Maamulka'}
+            {loading ? 'Checking...' : 'Login to Admin Portal'}
           </button>
 
           <div className="pt-4 border-t border-slate-100 text-center">
@@ -119,7 +119,7 @@ export default function AdminLoginPage() {
               href="/login"
               className="text-sm text-slate-500 hover:text-emerald-600 font-medium"
             >
-              ← Ku laabo Student Login
+              ← Back to Student Login
             </Link>
           </div>
         </form>

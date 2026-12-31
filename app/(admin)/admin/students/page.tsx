@@ -94,11 +94,11 @@ export default function StudentsAndAdminsPage() {
     });
 
     if (error) {
-      setFeedback({ type: 'error', text: 'ID-gan horay ayuu u jiray ama cilad baa dhacday.' });
+      setFeedback({ type: 'error', text: 'This Student ID already exists or an error occurred.' });
     } else {
       setFeedback({
         type: 'success',
-        text: `Ardayga ${studentName} (${studentId}) waa la diiwaangeliyay! Password: 123456`,
+        text: `Student ${studentName} (${studentId}) has been registered successfully! Password: 123456`,
       });
       setStudentId('');
       setStudentName('');
@@ -148,7 +148,7 @@ export default function StudentsAndAdminsPage() {
       });
 
       if (studentsToInsert.length === 0) {
-        setFeedback({ type: 'error', text: 'CSV file-ka wax xog ah lagama helin.' });
+        setFeedback({ type: 'error', text: 'No student data was found in the CSV file.' });
         setLoading(false);
         return;
       }
@@ -158,11 +158,11 @@ export default function StudentsAndAdminsPage() {
         .upsert(studentsToInsert, { onConflict: 'identifier', ignoreDuplicates: true });
 
       if (error) {
-        setFeedback({ type: 'error', text: 'Cilad ayaa dhacday markii CSV-ga la gelinayay.' });
+        setFeedback({ type: 'error', text: 'An error occurred while uploading the CSV file.' });
       } else {
         setFeedback({
           type: 'success',
-          text: `${studentsToInsert.length} arday ayaa si guul leh loogu daray system-ka!`,
+          text: `${studentsToInsert.length} students have been added successfully!`,
         });
         fetchUsers();
       }
@@ -189,11 +189,11 @@ export default function StudentsAndAdminsPage() {
     });
 
     if (error) {
-      setFeedback({ type: 'error', text: 'Username-kan horay ayuu u jiray.' });
+      setFeedback({ type: 'error', text: 'This username already exists.' });
     } else {
       setFeedback({
         type: 'success',
-        text: `Admin ${adminName} (${accessString.toUpperCase()}) waa la sameeyay!`,
+        text: `Admin ${adminName} (${accessString.toUpperCase()}) has been created successfully!`,
       });
       setAdminUsername('');
       setAdminName('');
@@ -207,11 +207,11 @@ export default function StudentsAndAdminsPage() {
 
   const handleResetPassword = async (id: string, name: string) => {
     await supabase.from('users').update({ password: '123456' }).eq('id', id);
-    setFeedback({ type: 'success', text: `Password-ka ${name} waxaa lagu celiyay: 123456` });
+    setFeedback({ type: 'success', text: `${name}'s password has been reset to: 123456` });
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Ma hubtaa inaad tirtirto?')) return;
+    if (!confirm('Are you sure you want to delete this user?')) return;
     await supabase.from('users').delete().eq('id', id);
     fetchUsers();
   };
@@ -233,7 +233,7 @@ export default function StudentsAndAdminsPage() {
         <div>
           <h2 className="text-2xl font-bold text-slate-900">Students & Admins Management</h2>
           <p className="text-sm text-slate-600">
-            Ku dar arday (mid-mid ama CSV file), Reset Password, ama abuur Admin cusub
+            Add students individually or using a CSV file, reset passwords, or create new admins.
           </p>
         </div>
 
@@ -283,7 +283,7 @@ export default function StudentsAndAdminsPage() {
             >
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
                 <UserPlus className="w-4 h-4" />
-                <span>Ku Dar 1 Arday (Special)</span>
+                <span>Add One Student</span>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <input
@@ -297,7 +297,7 @@ export default function StudentsAndAdminsPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Magaca Ardayga"
+                  placeholder="Student Name"
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
                   className="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -308,17 +308,17 @@ export default function StudentsAndAdminsPage() {
                 disabled={loading}
                 className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition"
               >
-                Ku Dar Ardayga (Password: 123456)
+                Add Student (Password: 123456)
               </button>
             </form>
 
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
               <div className="flex items-center gap-2 text-teal-700 font-bold text-sm">
                 <Upload className="w-4 h-4" />
-                <span>Soo Geli CSV File (200+ Arday Hal Mar)</span>
+                <span>Upload CSV File (200+ Students at Once)</span>
               </div>
               <p className="text-xs text-slate-600">
-                CSV file-ku ha lahaado laba tiir: <strong>Student ID, Full Name</strong> (tusaale:{' '}
+                The CSV file should have two columns: <strong>Student ID, Full Name</strong> (example:{' '}
                 <code className="bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded">
                   STD-101, Ahmed Ali
                 </code>
@@ -327,7 +327,7 @@ export default function StudentsAndAdminsPage() {
               <label className="flex flex-col items-center justify-center border-2 border-dashed border-emerald-300 rounded-xl p-4 cursor-pointer hover:bg-emerald-50/50 transition">
                 <Upload className="w-6 h-6 text-emerald-600 mb-1" />
                 <span className="text-xs font-semibold text-emerald-700">
-                  Dooro CSV File-ka (.csv)
+                  Choose CSV File (.csv)
                 </span>
                 <input
                   type="file"
@@ -341,12 +341,12 @@ export default function StudentsAndAdminsPage() {
 
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="font-bold text-slate-800 text-sm">Liiska Ardayda</h3>
+              <h3 className="font-bold text-slate-800 text-sm">Students List</h3>
               <div className="relative w-64">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Raadi Student ID ama Magac..."
+                  placeholder="Search by Student ID or Name..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-xs outline-none focus:border-emerald-500"
@@ -357,7 +357,7 @@ export default function StudentsAndAdminsPage() {
               <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                 <tr>
                   <th className="px-5 py-3">Student ID</th>
-                  <th className="px-5 py-3">Magaca</th>
+                  <th className="px-5 py-3">Name</th>
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
@@ -394,15 +394,15 @@ export default function StudentsAndAdminsPage() {
           >
             <div className="flex items-center gap-2 text-emerald-800 font-bold text-sm">
               <Shield className="w-4 h-4" />
-              <span>Abuur Admin Cusub</span>
+              <span>Create New Admin</span>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">Magaca</label>
+              <label className="block text-xs font-bold text-slate-800 mb-1">Full Name</label>
               <input
                 type="text"
                 required
-                placeholder="Tusaale: Xasan Nuur"
+                placeholder="Example: Hassan Noor"
                 value={adminName}
                 onChange={(e) => setAdminName(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -414,7 +414,7 @@ export default function StudentsAndAdminsPage() {
               <input
                 type="text"
                 required
-                placeholder="Tusaale: finance_admin"
+                placeholder="Example: finance_admin"
                 value={adminUsername}
                 onChange={(e) => setAdminUsername(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -426,7 +426,7 @@ export default function StudentsAndAdminsPage() {
               <input
                 type="password"
                 required
-                placeholder="Qor password-ka"
+                placeholder="Enter password"
                 value={adminPassword}
                 onChange={(e) => setAdminPassword(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -435,11 +435,11 @@ export default function StudentsAndAdminsPage() {
 
             <div>
               <label className="block text-xs font-bold text-slate-800 mb-2">
-                Awoodda Cabashooyinka uu Arki Karo
+                Complaint Access
               </label>
               <div className="grid grid-cols-2 gap-2.5">
                 {[
-                  { id: 'all', label: 'All (Dhammaan)' },
+                  { id: 'all', label: 'All Departments' },
                   { id: 'exams', label: 'Exams' },
                   { id: 'finance', label: 'Finance' },
                   { id: 'general', label: 'General' },
@@ -467,7 +467,7 @@ export default function StudentsAndAdminsPage() {
               </div>
             </div>
 
-            {/* Awoodda Maamulidda Ardayda & Admins-ka */}
+            {/* Permission to Manage Students and Admins */}
             <label className="flex items-start gap-2.5 p-3 rounded-xl border border-amber-200 bg-amber-50/70 cursor-pointer">
               <input
                 type="checkbox"
@@ -477,11 +477,11 @@ export default function StudentsAndAdminsPage() {
               />
               <div>
                 <p className="text-xs font-bold text-amber-900">
-                  Awoodda Maamulidda Ardayda & Admins-ka
+                  Manage Students and Admins
                 </p>
                 <p className="text-[11px] text-amber-700 mt-0.5">
-                  Kaliya u dooro qofka aad ku aamini karto inuu arday ama admin cusub ku dari karo
-                  kana tirtiri karo.
+                  Give this permission only to trusted people who can add or delete students and
+                  admins.
                 </p>
               </div>
             </label>
@@ -491,21 +491,21 @@ export default function StudentsAndAdminsPage() {
               disabled={loading}
               className="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-xl text-sm transition"
             >
-              Samee Admin-ka
+              Create Admin
             </button>
           </form>
 
           <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden h-fit">
             <div className="p-4 border-b border-slate-100 font-bold text-slate-800 text-sm">
-              Liiska Maamulka (Admins)
+              Admins List
             </div>
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600 text-xs uppercase">
                 <tr>
                   <th className="px-5 py-3">Username</th>
-                  <th className="px-5 py-3">Magaca</th>
-                  <th className="px-5 py-3">Cabashooyinka</th>
-                  <th className="px-5 py-3">Maamul</th>
+                  <th className="px-5 py-3">Name</th>
+                  <th className="px-5 py-3">Complaints</th>
+                  <th className="px-5 py-3">Manage Users</th>
                   <th className="px-5 py-3 text-right">Action</th>
                 </tr>
               </thead>
@@ -522,10 +522,10 @@ export default function StudentsAndAdminsPage() {
                     <td className="px-5 py-3">
                       {a.identifier === 'admin' || a.can_manage_users ? (
                         <span className="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
-                          Haa
+                          Yes
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-400">Maya</span>
+                        <span className="text-xs text-slate-400">No</span>
                       )}
                     </td>
                     <td className="px-5 py-3 text-right">

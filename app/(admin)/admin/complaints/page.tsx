@@ -24,7 +24,7 @@ export default function AdminComplaintsPage() {
     const admin: User | null = stored ? JSON.parse(stored) : null;
     setAdminUser(admin);
 
-    // Habee Tabs-ka ku xiran awoodda Admin-ka
+    // Set tabs based on admin access
     if (!admin?.department_access || admin.department_access === 'all') {
       setAllowedTabs(['all', 'exams', 'finance', 'general']);
       setActiveTab('all');
@@ -122,7 +122,7 @@ export default function AdminComplaintsPage() {
       <div className="flex items-center justify-between shrink-0">
         <div>
           <h2 className="text-2xl font-bold text-slate-800">Complaints Management</h2>
-          <p className="text-sm text-slate-500">Ka jawaab oo xalli cabashooyinka ardayda</p>
+          <p className="text-sm text-slate-500">Review and resolve student complaints</p>
         </div>
 
         {/* Dynamic Tabs */}
@@ -150,10 +150,10 @@ export default function AdminComplaintsPage() {
       <div className="flex-1 grid grid-cols-12 gap-5 min-h-0">
         <div className="col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-y-auto divide-y divide-slate-100">
           {loading ? (
-            <div className="p-8 text-center text-slate-400 text-sm">Waa la soo rarayaa...</div>
+            <div className="p-8 text-center text-slate-400 text-sm">Loading...</div>
           ) : filteredTickets.length === 0 ? (
             <div className="p-8 text-center text-slate-400 text-sm">
-              Wax cabasho ah kuma jiraan qaybtan.
+              There are no complaints in this category.
             </div>
           ) : (
             filteredTickets.map((t) => {
@@ -180,7 +180,7 @@ export default function AdminComplaintsPage() {
                       </span>
                     ) : t.category === 'general' ? (
                       <span>
-                        {t.optional_name || 'Arday'} ({t.secret_code})
+                        {t.optional_name || 'Student'} ({t.secret_code})
                       </span>
                     ) : (
                       <span>
@@ -199,7 +199,7 @@ export default function AdminComplaintsPage() {
           {!selectedTicket ? (
             <div className="flex-1 flex flex-col items-center justify-center text-slate-400 p-8">
               <MessageSquare className="w-12 h-12 text-slate-200 mb-2" />
-              <p className="text-sm font-medium">Dooro cabasho dhinaca bidix si aad u aragto</p>
+              <p className="text-sm font-medium">Select a complaint from the left to view it</p>
             </div>
           ) : (
             <>
@@ -212,20 +212,20 @@ export default function AdminComplaintsPage() {
                         <ShieldCheck className="w-3.5 h-3.5" /> {selectedTicket.secret_code}
                       </span>
                       <span>
-                        Fasalka: <strong>{selectedTicket.class_name}</strong>
+                        Class: <strong>{selectedTicket.class_name}</strong>
                       </span>
                       <span>
-                        Ardayga:{' '}
+                        Student:{' '}
                         <strong>
                           {selectedTicket.is_anonymous
-                            ? 'Qarsoon (Anonymous)'
+                            ? 'Anonymous'
                             : `${selectedTicket.optional_name || ''} ${selectedTicket.optional_student_id || ''}`}
                         </strong>
                       </span>
                     </div>
                   ) : (
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Ardayga: <strong>{selectedTicket.users?.full_name}</strong> (
+                      Student: <strong>{selectedTicket.users?.full_name}</strong> (
                       {selectedTicket.users?.identifier})
                     </p>
                   )}
@@ -267,10 +267,10 @@ export default function AdminComplaintsPage() {
                       >
                         <p className="text-[10px] font-semibold opacity-75 mb-0.5">
                           {isAdmin
-                            ? 'Maamulka (Adiga)'
+                            ? 'Admin (You)'
                             : selectedTicket.is_anonymous
-                            ? 'Arday Qarsoon'
-                            : selectedTicket.users?.full_name || 'Ardayga'}
+                            ? 'Anonymous Student'
+                            : selectedTicket.users?.full_name || 'Student'}
                         </p>
                         <p className="whitespace-pre-wrap">{m.message_text}</p>
                         <p
@@ -292,7 +292,7 @@ export default function AdminComplaintsPage() {
               >
                 <input
                   type="text"
-                  placeholder="U qor jawaab ardayga..."
+                  placeholder="Write a reply to the student..."
                   value={reply}
                   onChange={(e) => setReply(e.target.value)}
                   className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -302,7 +302,7 @@ export default function AdminComplaintsPage() {
                   disabled={!reply.trim()}
                   className="px-5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold text-sm flex items-center gap-2 disabled:opacity-50 transition"
                 >
-                  <Send className="w-4 h-4" /> Dir
+                  <Send className="w-4 h-4" /> Send
                 </button>
               </form>
             </>

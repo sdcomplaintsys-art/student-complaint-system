@@ -53,7 +53,7 @@ export default function AdminDashboardPage() {
         <div>
           <h2 className="text-2xl font-bold text-slate-800">Admin Dashboard</h2>
           <p className="text-sm text-slate-500">
-            Ku soo dhawoow, <strong>{adminUser?.full_name}</strong>
+            Welcome, <strong>{adminUser?.full_name}</strong>
           </p>
         </div>
         <span className="px-3 py-1 rounded-full text-xs font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-200">
@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
             <Clock className="w-5 h-5 text-amber-500" />
           </div>
           <p className="text-3xl font-bold text-slate-800 mt-2">{stats.pending}</p>
-          <p className="text-xs text-slate-400 mt-1">Cabashooyinka cusub</p>
+          <p className="text-xs text-slate-400 mt-1">New complaints</p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-teal-100 shadow-sm">
@@ -78,7 +78,7 @@ export default function AdminDashboardPage() {
             <Loader2 className="w-5 h-5 text-teal-500" />
           </div>
           <p className="text-3xl font-bold text-slate-800 mt-2">{stats.ongoing}</p>
-          <p className="text-xs text-slate-400 mt-1">Kuwa gacanta lagu hayo</p>
+          <p className="text-xs text-slate-400 mt-1">Complaints being handled</p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
@@ -87,7 +87,7 @@ export default function AdminDashboardPage() {
             <CheckCircle2 className="w-5 h-5 text-emerald-500" />
           </div>
           <p className="text-3xl font-bold text-slate-800 mt-2">{stats.resolved}</p>
-          <p className="text-xs text-slate-400 mt-1">Inta la xalliyay</p>
+          <p className="text-xs text-slate-400 mt-1">Resolved complaints</p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
@@ -96,37 +96,37 @@ export default function AdminDashboardPage() {
             <XCircle className="w-5 h-5 text-rose-500" />
           </div>
           <p className="text-3xl font-bold text-slate-800 mt-2">{stats.rejected}</p>
-          <p className="text-xs text-slate-400 mt-1">Inta la diiday</p>
+          <p className="text-xs text-slate-400 mt-1">Rejected complaints</p>
         </div>
       </div>
 
       {/* Recent Complaints Table */}
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold text-slate-800">Cabashooyinkii Ugu Dambeeyay</h3>
+          <h3 className="font-bold text-slate-800">Recent Complaints</h3>
           <Link
             href="/admin/complaints"
             className="text-sm font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1"
           >
-            Eeg Dhammaan <ArrowRight className="w-4 h-4" />
+            View All <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {loading ? (
-          <div className="p-8 text-center text-slate-400 text-sm">Waa la soo rarayaa...</div>
+          <div className="p-8 text-center text-slate-400 text-sm">Loading...</div>
         ) : recentTickets.length === 0 ? (
           <div className="p-8 text-center text-slate-400 text-sm">
-            Wax cabasho ah kuma jiraan qaybahaaga.
+            There are no complaints in your departments.
           </div>
         ) : (
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 text-slate-500 text-xs uppercase">
               <tr>
-                <th className="px-5 py-3">Ardayga / Aqoonsiga</th>
-                <th className="px-5 py-3">Cinwaanka</th>
-                <th className="px-5 py-3">Qaybta</th>
-                <th className="px-5 py-3">Xaaladda</th>
-                <th className="px-5 py-3">Taariikhda</th>
+                <th className="px-5 py-3">Student / ID</th>
+                <th className="px-5 py-3">Title</th>
+                <th className="px-5 py-3">Category</th>
+                <th className="px-5 py-3">Status</th>
+                <th className="px-5 py-3">Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

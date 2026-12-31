@@ -78,7 +78,7 @@ export default function AdminSidebar() {
           className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-rose-300 hover:bg-rose-950/50 hover:text-rose-200 transition"
         >
           <LogOut className="w-5 h-5" />
-          <span>Ka Bax (Logout)</span>
+          <span>Logout</span>
         </button>
       </div>
     </aside>

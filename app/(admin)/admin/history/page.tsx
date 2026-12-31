@@ -53,17 +53,17 @@ export default function AdminHistoryPage() {
 
   const handleDeleteOne = async (e: React.MouseEvent, ticketId: string) => {
     e.stopPropagation();
-    if (!confirm('Ma hubtaa inaad tirtirto cabashadan?')) return;
+    if (!confirm('Are you sure you want to delete this complaint?')) return;
 
     const target = tickets.find((t) => t.id === ticketId);
     let error = null;
 
     if (target?.hidden_by_student) {
-      // Labada dhinacba way tirtireen -> Ka saar Database-ka
+      // Both sides have deleted it -> Remove it from the database
       const res = await supabase.from('tickets').delete().eq('id', ticketId);
       error = res.error;
     } else {
-      // Kaliya ka qari dhinaca Admin-ka
+      // Hide it only from the admin side
       const res = await supabase
         .from('tickets')
         .update({ hidden_by_admin: true })
@@ -79,12 +79,12 @@ export default function AdminHistoryPage() {
 
   const handleBulkDelete = async (period: 'week' | 'month' | 'year' | 'all') => {
     const labels = {
-      week: 'ka duqowday 1 Toddobaad',
-      month: 'ka duqowday 1 Bil',
-      year: 'ka duqowday 1 Sano',
-      all: 'oo dhan',
+      week: 'older than 1 week',
+      month: 'older than 1 month',
+      year: 'older than 1 year',
+      all: 'all',
     };
-    if (!confirm(`Ma hubtaa inaad tirtirto history-ga ${labels[period]}?`)) return;
+    if (!confirm(`Are you sure you want to delete ${labels[period]} history?`)) return;
 
     const cutoff = new Date();
     if (period === 'week') cutoff.setDate(cutoff.getDate() - 7);
@@ -97,7 +97,7 @@ export default function AdminHistoryPage() {
         ? adminUser.department_access.split(',')
         : null;
 
-    // 1. Kuwa Ardaygu horay u tirtiray -> Ka saar Database-ka
+    // 1. Complaints already deleted by students -> Remove from the database
     let delQuery = supabase
       .from('tickets')
       .delete()
@@ -107,7 +107,7 @@ export default function AdminHistoryPage() {
     if (period !== 'all') delQuery = delQuery.lt('created_at', cutoffIso);
     await delQuery;
 
-    // 2. Kuwa Ardaygu weli haysto -> Kaliya ka qari dhinaca Admin-ka
+    // 2. Complaints still kept by students -> Hide them only from the admin side
     let updQuery = supabase
       .from('tickets')
       .update({ hidden_by_admin: true })
@@ -136,13 +136,13 @@ export default function AdminHistoryPage() {
       <div className="flex items-center justify-between gap-4 shrink-0 flex-wrap">
         <div>
           <h2 className="text-2xl font-bold text-slate-800">Ticket History</h2>
-          <p className="text-sm text-slate-500">Cabashooyinkii hore ee la xalliyay ama la diiday</p>
+          <p className="text-sm text-slate-500">Previous complaints that have been resolved or rejected</p>
         </div>
 
         <div className="flex items-center gap-3 flex-wrap">
           {tickets.length > 0 && (
             <div className="flex items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-xs font-bold text-slate-500 px-2">Tirtir:</span>
+              <span className="text-xs font-bold text-slate-500 px-2">Delete:</span>
               <button
                 onClick={() => handleBulkDelete('week')}
                 className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 transition"
@@ -165,7 +165,7 @@ export default function AdminHistoryPage() {
                 onClick={() => handleBulkDelete('all')}
                 className="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition"
               >
-                Dhammaan
+                Delete All
               </button>
             </div>
           )}
@@ -174,7 +174,7 @@ export default function AdminHistoryPage() {
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="Raadi ID, Secret Code..."
+              placeholder="Search ID, Secret Code..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 text-sm outline-none focus:border-emerald-500"
@@ -186,9 +186,9 @@ export default function AdminHistoryPage() {
       <div className="flex-1 grid grid-cols-12 gap-5 min-h-0">
         <div className="col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-y-auto divide-y divide-slate-100">
           {loading ? (
-            <div className="p-8 text-center text-slate-400 text-sm">Waa la soo rarayaa...</div>
+            <div className="p-8 text-center text-slate-400 text-sm">Loading...</div>
           ) : filtered.length === 0 ? (
-            <div className="p-8 text-center text-slate-400 text-sm">Wax history ah lama helin.</div>
+            <div className="p-8 text-center text-slate-400 text-sm">No history found.</div>
           ) : (
             filtered.map((t) => (
               <div
@@ -221,7 +221,7 @@ export default function AdminHistoryPage() {
 
                 <button
                   onClick={(e) => handleDeleteOne(e, t.id)}
-                  title="Tirtir"
+                  title="Delete"
                   className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition shrink-0"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -235,7 +235,7 @@ export default function AdminHistoryPage() {
           {!selectedTicket ? (
             <div className="flex-1 flex flex-col items-center justify-center text-slate-400">
               <HistoryIcon className="w-12 h-12 text-slate-200 mb-2" />
-              <p className="text-sm">Dooro cabasho si aad u akhriso wada-hadalkii hore</p>
+              <p className="text-sm">Select a complaint to read the previous conversation</p>
             </div>
           ) : (
             <>
@@ -261,9 +261,9 @@ export default function AdminHistoryPage() {
                       >
                         <p className="text-[10px] font-semibold opacity-75 mb-0.5">
                           {isAdmin
-                            ? 'Maamulka'
+                            ? 'Admin'
                             : selectedTicket.is_anonymous
-                            ? 'Arday Qarsoon'
+                            ? 'Anonymous Student'
                             : selectedTicket.users?.full_name}
                         </p>
                         <p className="whitespace-pre-wrap">{m.message_text}</p>
