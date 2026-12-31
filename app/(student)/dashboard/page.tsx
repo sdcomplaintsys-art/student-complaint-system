@@ -42,14 +42,14 @@ export default function StudentDashboardPage() {
     <div className="space-y-5">
       {/* Welcome Card */}
       <div className="bg-white rounded-2xl p-5 shadow-sm border border-emerald-100">
-        <p className="text-xs font-medium text-teal-600 uppercase tracking-wider"> soo dhawoow</p>
+        <p className="text-xs font-medium text-teal-600 uppercase tracking-wider">Welcome</p>
         <h2 className="text-xl font-bold text-slate-800 mt-0.5">{user?.full_name}</h2>
         <span className="inline-block mt-2 px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-full border border-emerald-200">
           ID: {user?.identifier}
         </span>
       </div>
 
-      {/* Digniin haddii Password-ku weli yahay 123456 */}
+      {/* Warning if Password is still 123456 */}
       {user?.password === '123456' && (
         <Link
           href="/profile"
@@ -58,29 +58,29 @@ export default function StudentDashboardPage() {
           <div className="flex items-start gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-semibold">Fadlan beddel Password-kaaga!</p>
+              <p className="font-semibold">Please Change Your Password!</p>
               <p className="text-xs text-amber-700 mt-0.5">
-                Waxaad weli isticmaalaysaa password-ka caadiga ah (123456). Taabo halkan si aad u beddesho.
+                You are still using the default password (123456). Click here to change it.
               </p>
             </div>
           </div>
         </Link>
       )}
 
-      {/* Batoonka Weyn ee Cabashada */}
+      {/* New Complaint Button */}
       <Link
         href="/new-ticket"
         className="flex items-center justify-center gap-2.5 w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-4 rounded-2xl shadow-lg shadow-emerald-200 transition"
       >
         <PlusCircle className="w-5 h-5" />
-        <span>Gudbi Cabasho Cusub</span>
+        <span>Submit New Complaint</span>
       </Link>
 
-      {/* Tirakoobka Cabashooyinka */}
+      {/* Complaint Statistics */}
       <div>
-        <h3 className="text-sm font-semibold text-slate-700 mb-3">Xaaladda Cabashooyinkaaga</h3>
+        <h3 className="text-sm font-semibold text-slate-700 mb-3">Your Complaint Status</h3>
         {loading ? (
-          <div className="text-center py-6 text-slate-400 text-sm">Waa la soo rarayaa...</div>
+          <div className="text-center py-6 text-slate-400 text-sm">Loading...</div>
         ) : (
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">

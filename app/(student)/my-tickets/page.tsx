@@ -35,21 +35,21 @@ export default function MyTicketsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Cabashooyinka Socda</h2>
-        <p className="text-xs text-slate-500">Cabashooyinka weli furan ee jawaabta laga sugayo</p>
+        <h2 className="text-xl font-bold text-slate-800">Active Complaints</h2>
+        <p className="text-xs text-slate-500">Your open complaints waiting for a reply</p>
       </div>
 
       {loading ? (
-        <div className="text-center py-10 text-slate-400 text-sm">Waa la soo rarayaa...</div>
+        <div className="text-center py-10 text-slate-400 text-sm">Loading...</div>
       ) : tickets.length === 0 ? (
         <div className="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-sm">
           <MessageSquare className="w-10 h-10 text-emerald-200 mx-auto mb-2" />
-          <p className="text-slate-600 font-medium text-sm">Ma jiraan cabashooyin hadda kuu furan.</p>
+          <p className="text-slate-600 font-medium text-sm">You have no active complaints.</p>
           <Link
             href="/new-ticket"
             className="inline-block mt-3 text-xs font-semibold text-emerald-600 hover:underline"
           >
-            + Gudbi cabasho cusub
+            + Submit New Complaint
           </Link>
         </div>
       ) : (

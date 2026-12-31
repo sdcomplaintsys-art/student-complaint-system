@@ -49,17 +49,17 @@ export default function TicketHistoryPage() {
 
   const handleDeleteOne = async (e: React.MouseEvent, ticketId: string) => {
     e.stopPropagation();
-    if (!confirm('Ma hubtaa inaad tirtirto cabashadan?')) return;
+    if (!confirm('Are you sure you want to delete this complaint?')) return;
 
     const target = tickets.find((t) => t.id === ticketId);
     let error = null;
 
     if (target?.hidden_by_admin) {
-      // Labada dhinacba way tirtireen -> Ka saar Database-ka
+      // Both sides deleted it -> Remove from Database
       const res = await supabase.from('tickets').delete().eq('id', ticketId);
       error = res.error;
     } else {
-      // Kaliya ka qari dhinaca Ardayga
+      // Hide it from the student only
       const res = await supabase
         .from('tickets')
         .update({ hidden_by_student: true })
@@ -76,12 +76,12 @@ export default function TicketHistoryPage() {
   const handleBulkDelete = async (period: 'week' | 'month' | 'year' | 'all') => {
     if (!user) return;
     const labels = {
-      week: 'ka duqowday 1 Toddobaad',
-      month: 'ka duqowday 1 Bil',
-      year: 'ka duqowday 1 Sano',
-      all: 'oo dhan',
+      week: 'older than 1 week',
+      month: 'older than 1 month',
+      year: 'older than 1 year',
+      all: 'all',
     };
-    if (!confirm(`Ma hubtaa inaad tirtirto history-ga ${labels[period]}?`)) return;
+    if (!confirm(`Are you sure you want to delete ${labels[period]} history?`)) return;
 
     const cutoff = new Date();
     if (period === 'week') cutoff.setDate(cutoff.getDate() - 7);
@@ -89,7 +89,7 @@ export default function TicketHistoryPage() {
     if (period === 'year') cutoff.setFullYear(cutoff.getFullYear() - 1);
     const cutoffIso = cutoff.toISOString();
 
-    // 1. Kuwa Admin-ku horay u tirtiray -> Ka saar Database-ka
+    // 1. Complaints already deleted by Admin -> Remove from Database
     let delQuery = supabase
       .from('tickets')
       .delete()
@@ -99,7 +99,7 @@ export default function TicketHistoryPage() {
     if (period !== 'all') delQuery = delQuery.lt('created_at', cutoffIso);
     await delQuery;
 
-    // 2. Kuwa Admin-ku weli haysto -> Kaliya ka qari dhinaca Ardayga
+    // 2. Complaints still kept by Admin -> Hide from the student only
     let updQuery = supabase
       .from('tickets')
       .update({ hidden_by_student: true })
@@ -119,7 +119,7 @@ export default function TicketHistoryPage() {
           onClick={() => setSelectedTicket(null)}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-600"
         >
-          <ArrowLeft className="w-4 h-4" /> Ku laabo History-ga
+          <ArrowLeft className="w-4 h-4" /> Back to History
         </button>
 
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -150,7 +150,7 @@ export default function TicketHistoryPage() {
                   }`}
                 >
                   <p className="text-[10px] font-semibold opacity-75 mb-0.5">
-                    {isMe ? 'Adiga' : 'Maamulka'}
+                    {isMe ? 'You' : 'Admin'}
                   </p>
                   <p className="whitespace-pre-wrap">{msg.message_text}</p>
                   <p
@@ -173,12 +173,12 @@ export default function TicketHistoryPage() {
     <div className="space-y-4">
       <div>
         <h2 className="text-xl font-bold text-slate-800">Ticket History</h2>
-        <p className="text-xs text-slate-500">Cabashooyinkii hore ee la xalliyay ama la diiday</p>
+        <p className="text-xs text-slate-500">Your old complaints that were resolved or rejected</p>
       </div>
 
       {tickets.length > 0 && (
         <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm space-y-2">
-          <p className="text-[11px] font-bold text-slate-600">Nadiifi History-ga (Delete):</p>
+          <p className="text-[11px] font-bold text-slate-600">Clear History (Delete):</p>
           <div className="grid grid-cols-4 gap-1.5">
             <button
               onClick={() => handleBulkDelete('week')}
@@ -202,18 +202,18 @@ export default function TicketHistoryPage() {
               onClick={() => handleBulkDelete('all')}
               className="py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 transition"
             >
-              Dhammaan
+              All
             </button>
           </div>
         </div>
       )}
 
       {loading ? (
-        <div className="text-center py-10 text-slate-400 text-sm">Waa la soo rarayaa...</div>
+        <div className="text-center py-10 text-slate-400 text-sm">Loading...</div>
       ) : tickets.length === 0 ? (
         <div className="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-sm">
           <HistoryIcon className="w-10 h-10 text-slate-200 mx-auto mb-2" />
-          <p className="text-slate-500 text-sm">Weli ma lihid cabashooyin hore oo xirmay.</p>
+          <p className="text-slate-500 text-sm">You have no closed complaints yet.</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden shadow-sm">
@@ -233,7 +233,7 @@ export default function TicketHistoryPage() {
                 <StatusBadge status={ticket.status} />
                 <button
                   onClick={(e) => handleDeleteOne(e, ticket.id)}
-                  title="Tirtir"
+                  title="Delete"
                   className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 transition"
                 >
                   <Trash2 className="w-4 h-4" />

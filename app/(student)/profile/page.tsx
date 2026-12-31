@@ -38,12 +38,12 @@ export default function StudentProfilePage() {
       .eq('id', user.id);
 
     if (error) {
-      setMsg({ type: 'error', text: 'Waa la waayay in magaca la beddelo.' });
+      setMsg({ type: 'error', text: 'Failed to update your name.' });
     } else {
       const updated = { ...user, full_name: fullName.trim() };
       localStorage.setItem('student_user', JSON.stringify(updated));
       setUser(updated);
-      setMsg({ type: 'success', text: 'Magacaaga waa la cusboonaysiiyay!' });
+      setMsg({ type: 'success', text: 'Your name has been updated successfully!' });
     }
     setLoading(false);
   };
@@ -54,15 +54,15 @@ export default function StudentProfilePage() {
     setMsg(null);
 
     if (currentPassword !== user.password) {
-      setMsg({ type: 'error', text: 'Password-kii hore (Current Password) waa khalad!' });
+      setMsg({ type: 'error', text: 'Your current password is incorrect!' });
       return;
     }
     if (newPassword.length < 4) {
-      setMsg({ type: 'error', text: 'Password-ka cusub waa inuu ka badnaadaa 4 xaraf/lambar.' });
+      setMsg({ type: 'error', text: 'Your new password must be at least 4 characters long.' });
       return;
     }
     if (newPassword !== confirmPassword) {
-      setMsg({ type: 'error', text: 'Labada Password ee cusub isma laha!' });
+      setMsg({ type: 'error', text: 'The new passwords do not match!' });
       return;
     }
 
@@ -73,7 +73,7 @@ export default function StudentProfilePage() {
       .eq('id', user.id);
 
     if (error) {
-      setMsg({ type: 'error', text: 'Cilad ayaa dhacday markii password-ka la beddelayay.' });
+      setMsg({ type: 'error', text: 'Something went wrong while changing your password.' });
     } else {
       const updated = { ...user, password: newPassword };
       localStorage.setItem('student_user', JSON.stringify(updated));
@@ -81,7 +81,7 @@ export default function StudentProfilePage() {
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-      setMsg({ type: 'success', text: 'Password-kaaga si guul leh ayaa loo beddelay!' });
+      setMsg({ type: 'success', text: 'Your password has been changed successfully!' });
     }
     setLoading(false);
   };
@@ -89,8 +89,8 @@ export default function StudentProfilePage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-bold text-slate-800">Profile-kaaga</h2>
-        <p className="text-xs text-slate-500">Maamul magacaaga iyo password-kaaga</p>
+        <h2 className="text-xl font-bold text-slate-800">Your Profile</h2>
+        <p className="text-xs text-slate-500">Manage your name and password</p>
       </div>
 
       {msg && (
@@ -110,19 +110,19 @@ export default function StudentProfilePage() {
         </div>
       )}
 
-      {/* Macluumaadka Guud */}
+      {/* General Information */}
       <form
         onSubmit={handleUpdateName}
         className="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm space-y-4"
       >
         <div className="flex items-center gap-2 text-emerald-700 font-semibold text-sm">
           <UserIcon className="w-4 h-4" />
-          <span>Macluumaadka Ardayga</span>
+          <span>Student Information</span>
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-slate-500 mb-1">
-            Student ID (Lama beddeli karo)
+            Student ID (Cannot be changed)
           </label>
           <input
             type="text"
@@ -134,7 +134,7 @@ export default function StudentProfilePage() {
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Magaca oo Dhammaystiran
+            Full Name
           </label>
           <input
             type="text"
@@ -150,23 +150,23 @@ export default function StudentProfilePage() {
           disabled={loading}
           className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition disabled:opacity-50"
         >
-          Keydi Magaca
+          Save Name
         </button>
       </form>
 
-      {/* Beddelidda Password-ka */}
+      {/* Change Password */}
       <form
         onSubmit={handleChangePassword}
         className="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm space-y-3.5"
       >
         <div className="flex items-center gap-2 text-teal-700 font-semibold text-sm">
           <Lock className="w-4 h-4" />
-          <span>Beddel Password-ka</span>
+          <span>Change Password</span>
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Current Password (Kii hore)
+            Current Password
           </label>
           <input
             type="password"
@@ -179,7 +179,7 @@ export default function StudentProfilePage() {
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            New Password (Kan cusub)
+            New Password
           </label>
           <input
             type="password"
@@ -192,7 +192,7 @@ export default function StudentProfilePage() {
 
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
-            Confirm Password (Ku celi kan cusub)
+            Confirm New Password
           </label>
           <input
             type="password"
@@ -208,7 +208,7 @@ export default function StudentProfilePage() {
           disabled={loading}
           className="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl text-sm transition disabled:opacity-50"
         >
-          Beddel Password-ka
+          Change Password
         </button>
       </form>
     </div>

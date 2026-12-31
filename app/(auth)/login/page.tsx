@@ -35,7 +35,7 @@ export default function StudentLoginPage() {
         .single();
 
       if (dbError || !data) {
-        setError('Student ID ama Password-ka waa khalad!');
+        setError('Wrong Student ID or Password!');
         setLoading(false);
         return;
       }
@@ -44,7 +44,7 @@ export default function StudentLoginPage() {
       setLoading(false);
       router.push('/dashboard');
     } catch {
-      setError('Cilad ayaa dhacday, fadlan isku day mar kale.');
+      setError('Something went wrong. Please try again.');
       setLoading(false);
     }
   };
@@ -80,7 +80,7 @@ export default function StudentLoginPage() {
                 type="text"
                 required
                 autoComplete="off"
-                placeholder="Tusaale: 7595"
+                placeholder="Example: 7595"
                 value={studentId}
                 onChange={(e) => setStudentId(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition text-slate-800"
@@ -103,7 +103,7 @@ export default function StudentLoginPage() {
               />
             </div>
             {/* <p className="text-xs text-slate-400 mt-1.5">
-              Marka u horreysa Password-ku waa:{' '}
+              If this is your first login, your password is:{' '}
               <span className="font-semibold text-emerald-600">123456</span>
             </p> */}
           </div>
@@ -113,7 +113,7 @@ export default function StudentLoginPage() {
             disabled={loading}
             className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-3 rounded-xl shadow-md shadow-emerald-200 transition disabled:opacity-50"
           >
-            {loading ? 'Waa la hubinayaa...' : 'Soo Gal (Login)'}
+            {loading ? 'Checking...' : 'Login'}
           </button>
 
           <div className="pt-4 border-t border-slate-100 text-center">
@@ -121,7 +121,7 @@ export default function StudentLoginPage() {
               href="/admin-login"
               className="text-sm text-teal-600 hover:text-teal-700 font-medium"
             >
-              Maamulka (Administration)? Halkan ka gal →
+              Admin? Login Here →
             </Link>
           </div>
         </form>
